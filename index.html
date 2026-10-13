@@ -32,28 +32,60 @@
       ></button>
 
       <div v-if="displayCart">
-        <p>Cart: {{numberOfItems}}</p>
+        <h2>Cart Summary</h2>
+        <div>
+          <p>Cart: {{numberOfItems}}</p>
+
+          <ul>
+            <li v-for="lesson of lessonArray">
+              <p v-if="lessonPurchased">{{lesson.subject}}</p>
+            </li>
+          </ul>
+        </div>
 
         <div>
           <h2>Complete Order</h2>
         </div>
-        <p>First Name: <input v-model="order.firstName" placeholder="First Name"/></p>
-        <p>Last Name: <input v-model="order.lastName" placeholder="Last Name"/></p>
-        <p>Phone Number: <input v-model="order.phone" placeholder="Phone Number"/></p>
+        <p>
+          First Name:
+          <input v-model="order.firstName" placeholder="First Name" />
+        </p>
+        <p>
+          Last Name: <input v-model="order.lastName" placeholder="Last Name" />
+        </p>
+        <p>
+          Phone Number:
+          <input v-model="order.phone" placeholder="Phone Number" />
+        </p>
 
-        <button @click="placeOrder" :disabled="!formComplete">Place Order</button>
+        <button @click="placeOrder" :disabled="!formComplete">
+          Place Order
+        </button>
       </div>
 
       <div v-else>
-        <div v-for="(lesson, idx) of lessonArray" class="card" >
+        <div>
+          <button v-if="sortOrder" @click="sortOrder = false">Ascending</button>
+          <button v-else @click="sortOrder = true">Descending</button>
+
+          <p>{{selected}}</p>
+          <select v-model="selected">
+            <option disabled value="">Order By</option>
+            <option>Name</option>
+            <option>Price</option>
+            <option>Availability</option>
+          </select>
+        </div>
+
+        <div v-for="(lesson, idx) of sortedLessons" class="card">
           <div class="info">
             <h3>{{lesson.subject}}</h3>
             <p>{{lesson.tutor}}</p>
             <p>{{lesson.location}}</p>
-            <p>{{lesson.price}}</p>
+            <p>£{{lesson.price}}</p>
             <p>Available: {{lesson.quantity}}</p>
           </div>
-          <img :src="lesson.image" :alt="altText" width="200" />
+          <img :src="lesson.image" :alt="lesson.altText" width="200" />
 
           <button @click="addToCart(idx)" :disabled="!canAddToCart(lesson)">
             Add
@@ -67,7 +99,7 @@
       const myApp = createApp({
         data() {
           return {
-            lessonArray: lessons,
+            lessonArray: [],
             cart: [],
             displayCart: false,
             swapMessage: "Checkout",
@@ -77,6 +109,8 @@
               lastName: "",
               phone: "",
             },
+            sortOrder: true,
+            selected: "",
           };
         },
         computed: {
@@ -84,8 +118,51 @@
             return this.cart.length;
           },
           formComplete: function () {
-            return this.order.firstName && this.order.lastName && this.order.phone
-          }
+            return (
+              this.order.firstName && this.order.lastName && this.order.phone
+            );
+          },
+          sortedLessons: function () {
+            let s = this.sortOrder;
+
+            if (this.selected == "Price") {
+              return [...this.lessonArray].sort(function (a, b) {
+                if (s) {
+                  return a.price - b.price;
+                }
+                return b.price - a.price;
+              });
+            } else if (this.selected == "Name") {
+              let sortedArray = [...this.lessonArray].sort(function (a, b) {
+                let x = a.toLowerCase;
+                let y = b.toLowerCase;
+                if (x < y) {
+                  return -1;
+                }
+                if (x > y) {
+                  return 1;
+                }
+                return 0;
+              });
+
+              if (s) {
+                return sortedArray;
+              }
+              return sortedArray.reverse();
+
+            } else if (this.selected == "Availability") {
+              return [...this.lessonArray].sort(function (a, b) {
+                if (s) {
+                  return a.quantity - b.quantity;
+                }
+                return b.quantity - a.quantity;
+              });
+            }
+          },
+        },
+        created() {
+          this.fetchData();
+          console.log("Fetch on Created()");
         },
         methods: {
           addToCart(index) {
@@ -103,10 +180,16 @@
             return lesson.quantity > 0 ? true : false;
           },
           placeOrder(order) {
-            alert("Order has been placed!")
+            alert("Order has been placed!");
+            console.log(this.cart);
             this.cart = [];
-            document.getElementById('backButton').click();
-          }
+            document.getElementById("backButton").click();
+          },
+          async fetchData() {
+            const url = "http://localhost:3000/";
+            let response = await fetch(url);
+            this.lessonArray = await response.json();
+          },
         },
       });
 
@@ -114,4 +197,3 @@
     </script>
   </body>
 </html>
-

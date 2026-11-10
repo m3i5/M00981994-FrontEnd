@@ -182,7 +182,7 @@
           async placeOrder() {
             this.order.cartContent = this.cart;
 
-            const response = await fetch("http://localhost:3000/orders", {
+            const response = await fetch("https://m00981994-server.onrender.com/orders", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -202,7 +202,7 @@
             }
           },
           async fetchData() {
-            const url = "http://localhost:3000/lessons";
+            const url = "https://m00981994-server.onrender.com/lessons";
             let response = await fetch(url);
             this.lessonArray = await response.json();
           },
@@ -213,7 +213,7 @@
             let updateBody = {
               quantity: 30
             };
-            const url = "http://localhost:3000/lessons/" + lesson._id;
+            const url = "https://m00981994-server.onrender.com/lessons/" + lesson._id;
             console.log(url);
             const options = {
               method: "PUT",

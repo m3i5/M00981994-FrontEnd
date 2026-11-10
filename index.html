@@ -21,7 +21,7 @@
   </head>
   <body>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <script src="./lessons.js"></script>
+    <!-- <script src="./lessons.js"></script> -->
 
     <div id="myApp">
       <button
@@ -85,7 +85,7 @@
             <p>£{{lesson.price}}</p>
             <p>Available: {{lesson.quantity}}</p>
           </div>
-          <img :src="lesson.image" :alt="lesson.altText" width="200" />
+          <img :src="imageAddress(lesson)" :alt="lesson.altText" width="200" />
 
           <button @click="addToCart(idx)" :disabled="!canAddToCart(lesson)">
             Add
@@ -95,6 +95,7 @@
     </div>
 
     <script type="module">
+      const LESSON_URL = "http://localhost:3000";
       const { createApp } = Vue;
       const myApp = createApp({
         data() {
@@ -110,7 +111,7 @@
               phone: "",
             },
             sortOrder: true,
-            selected: "",
+            selected: "Name",
           };
         },
         computed: {
@@ -149,7 +150,6 @@
                 return sortedArray;
               }
               return sortedArray.reverse();
-
             } else if (this.selected == "Availability") {
               return [...this.lessonArray].sort(function (a, b) {
                 if (s) {
@@ -179,16 +179,35 @@
           canAddToCart(lesson) {
             return lesson.quantity > 0 ? true : false;
           },
-          placeOrder(order) {
-            alert("Order has been placed!");
-            console.log(this.cart);
-            this.cart = [];
-            document.getElementById("backButton").click();
+          async placeOrder() {
+            this.order.cartContent = this.cart;
+
+            const response = await fetch("http://localhost:3000/orders", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(this.order),
+            });
+
+            if (response.ok) {
+              alert("Order has been placed!");
+              this.cart = [];
+              this.order.firstName = "";
+              this.order.lastName = "";
+              this.order.phone = "";
+              this.order.cartContent = [];
+              this.displayCart = false;
+              this.swapMessage = "Checkout";
+            }
           },
           async fetchData() {
-            const url = "http://localhost:3000/";
+            const url = "http://localhost:3000/lessons";
             let response = await fetch(url);
             this.lessonArray = await response.json();
+          },
+          imageAddress(product) {
+            return LESSON_URL + "/" + product.image;
           },
         },
       });

@@ -209,6 +209,21 @@
           imageAddress(product) {
             return LESSON_URL + "/" + product.image;
           },
+          async updateLesson(lesson) {
+            let updateBody = {
+              quantity: 30
+            };
+            const url = "http://localhost:3000/lessons/" + lesson._id;
+            console.log(url);
+            const options = {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(updateBody)
+            }
+            let response = await (fetch (url, options));
+          }
         },
       });
 

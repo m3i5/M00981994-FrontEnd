@@ -1,0 +1,134 @@
+const LESSON_URL = "https://m00981994-server.onrender.com";
+const { createApp } = Vue;
+const myApp = createApp({
+  data() {
+    return {
+      lessonArray: [],
+      cart: [],
+      displayCart: false,
+      swapMessage: "Checkout",
+      order: {
+        cartContent: [],
+        firstName: "",
+        lastName: "",
+        phone: "",
+      },
+      sortOrder: true,
+      selected: "Name",
+    };
+  },
+  computed: {
+    numberOfItems: function () {
+      return this.cart.length;
+    },
+    formComplete: function () {
+      return this.order.firstName && this.order.lastName && this.order.phone;
+    },
+    sortedLessons: function () {
+      let s = this.sortOrder;
+
+      if (this.selected == "Price") {
+        return [...this.lessonArray].sort(function (a, b) {
+          if (s) {
+            return a.price - b.price;
+          }
+          return b.price - a.price;
+        });
+      } else if (this.selected == "Name") {
+        let sortedArray = [...this.lessonArray].sort(function (a, b) {
+          let x = a.toLowerCase;
+          let y = b.toLowerCase;
+          if (x < y) {
+            return -1;
+          }
+          if (x > y) {
+            return 1;
+          }
+          return 0;
+        });
+
+        if (s) {
+          return sortedArray;
+        }
+        return sortedArray.reverse();
+      } else if (this.selected == "Availability") {
+        return [...this.lessonArray].sort(function (a, b) {
+          if (s) {
+            return a.quantity - b.quantity;
+          }
+          return b.quantity - a.quantity;
+        });
+      }
+    },
+  },
+  created() {
+    this.fetchData();
+    console.log("Fetch on Created()");
+  },
+  methods: {
+    addToCart(index) {
+      this.cart.push(this.lessonArray[index].id);
+      this.lessonArray[index].quantity--;
+      console.log(this.canAddToCart);
+    },
+    showCart() {
+      this.displayCart = !this.displayCart;
+      this.swapMessage == "Checkout"
+        ? (this.swapMessage = "Go back")
+        : (this.swapMessage = "Checkout");
+    },
+    canAddToCart(lesson) {
+      return lesson.quantity > 0 ? true : false;
+    },
+    async placeOrder() {
+      this.order.cartContent = this.cart;
+
+      const response = await fetch(
+        "https://m00981994-server.onrender.com/orders",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(this.order),
+        },
+      );
+
+      if (response.ok) {
+        alert("Order has been placed!");
+        this.cart = [];
+        this.order.firstName = "";
+        this.order.lastName = "";
+        this.order.phone = "";
+        this.order.cartContent = [];
+        this.displayCart = false;
+        this.swapMessage = "Checkout";
+      }
+    },
+    async fetchData() {
+      const url = "https://m00981994-server.onrender.com/lessons";
+      let response = await fetch(url);
+      this.lessonArray = await response.json();
+    },
+    imageAddress(product) {
+      return LESSON_URL + "/" + product.image;
+    },
+    async updateLesson(lesson) {
+      let updateBody = {
+        quantity: 30,
+      };
+      const url = "https://m00981994-server.onrender.com/lessons/" + lesson._id;
+      console.log(url);
+      const options = {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updateBody),
+      };
+      let response = await fetch(url, options);
+    },
+  },
+});
+
+myApp.mount("#myApp");

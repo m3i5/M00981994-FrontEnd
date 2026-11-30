@@ -3,93 +3,142 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>AfterBell</title>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
   </head>
   <body>
     <div id="myApp">
+      <!-- Navigation -->
+      <header>
+        <nav>
+          <button>LOGO</button>
+
+          <div>
+            <button>Welcome</button>
+            <button>Lessons</button>
+            <button>Cart</button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Main -->
+
+      <main class="">
+        <!-- Welcome Page -->
+        <section v-if="currentView === 'welcome'">
+          <h1>Find After School Class</h1>
+          <p>Lorem Ipsum</p>
+          <button>Browse Lessons</button>
+        </section>
+
+        <!-- Lessons Page -->
+        <section v-if="currentView === 'lessons'">
+          <!-- Controls -->
+          <div>
+            <div>
+              <label for="">Sort by:</label>
+              <select v-model="selected">
+                <option disabled value="">Order By</option>
+                <option>Name</option>
+                <option>Price</option>
+                <option>Availability</option>
+              </select>
+
+              <button v-if="sortOrder" @click="sortOrder = false">
+                Ascending
+              </button>
+              <button v-else @click="sortOrder = true">Descending</button>
+            </div>
+          </div>
+
+          <!-- Lessons Grid -->
+          <div>
+            <div
+              v-for="(lesson, idx) of sortedLessons"
+              class="flex justify-around m-2 border-2"
+            >
+              <img
+                :src="imageAddress(lesson)"
+                :alt="lesson.altText"
+                width="200"
+              />
+
+              <div>
+                <h3>{{lesson.subject}}</h3>
+                <p>{{lesson.tutor}}</p>
+                <p>{{lesson.location}}</p>
+                <p>£{{lesson.price}}</p>
+                <p>Available: {{lesson.quantity}}</p>
+              </div>
+
+              <div>
+                <button
+                  @click="addToCart(idx)"
+                  :disabled="!canAddToCart(lesson)"
+                >
+                  Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <!-- <section v-else>
+
+          <div>
+            <p>Cart: {{numberOfItems}}</p>
+
+            <ul>
+              <li v-for="lesson of lessonArray">
+                <p v-if="lessonPurchased">{{lesson.subject}}</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>Complete Order</h2>
+
+            <p>
+              First Name:
+              <input v-model="order.firstName" placeholder="First Name" />
+            </p>
+            <p>
+              Last Name:
+              <input v-model="order.lastName" placeholder="Last Name" />
+            </p>
+            <p>
+              Phone Number:
+              <input v-model="order.phone" placeholder="Phone Number" />
+            </p>
+
+            <button @click="placeOrder" :disabled="!formComplete">
+              Place Order
+            </button>
+          </div>
+        </section> -->
+      </main>
+
       <button
         id="backButton"
         v-text="swapMessage"
         @click="showCart"
         :disabled="!this.cart.length > 0"
       ></button>
-
-      <div v-if="displayCart">
-        <h2>Cart Summary</h2>
-        <div>
-          <p>Cart: {{numberOfItems}}</p>
-
-          <ul>
-            <li v-for="lesson of lessonArray">
-              <p v-if="lessonPurchased">{{lesson.subject}}</p>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2>Complete Order</h2>
-        </div>
-        <p>
-          First Name:
-          <input v-model="order.firstName" placeholder="First Name" />
-        </p>
-        <p>
-          Last Name: <input v-model="order.lastName" placeholder="Last Name" />
-        </p>
-        <p>
-          Phone Number:
-          <input v-model="order.phone" placeholder="Phone Number" />
-        </p>
-
-        <button @click="placeOrder" :disabled="!formComplete">
-          Place Order
-        </button>
-      </div>
-
-      <div v-else>
-        <div>
-          <button v-if="sortOrder" @click="sortOrder = false">Ascending</button>
-          <button v-else @click="sortOrder = true">Descending</button>
-
-          <p>{{selected}}</p>
-          <select v-model="selected">
-            <option disabled value="">Order By</option>
-            <option>Name</option>
-            <option>Price</option>
-            <option>Availability</option>
-          </select>
-        </div>
-
-        <!-- Lesson Grid -->
-        <div
-          class="flex flex-col justify-between m-8 border-4 border-amber-800"
-        >
-          <div v-for="(lesson, idx) of sortedLessons" class="flex justify-around m-2 border-2">
-            <div>
-              <img
-                :src="imageAddress(lesson)"
-                :alt="lesson.altText"
-                width="200"
-              />
-            </div>
-            <div>
-              <h3>{{lesson.subject}}</h3>
-              <p>{{lesson.tutor}}</p>
-              <p>{{lesson.location}}</p>
-              <p>£{{lesson.price}}</p>
-              <p>Available: {{lesson.quantity}}</p>
-            </div>
-            <button @click="addToCart(idx)" :disabled="!canAddToCart(lesson)">
-                Add
-              </button>
-          </div>
-        </div>
-      </div>
     </div>
-    <script src="./main.js"></script>
 
+    <footer>
+      <div>
+        <p>All rights blah blah</p>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
   </body>
 </html>

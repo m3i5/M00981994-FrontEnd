@@ -3,6 +3,7 @@ const { createApp } = Vue;
 const myApp = createApp({
   data() {
     return {
+      currentView: 'welcome',
       lessonArray: [],
       cart: [],
       displayCart: false,

@@ -12,14 +12,29 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
   </head>
-  <body>
-    <div id="myApp">
+  <body class="bg-purple-50 text-slate-800">
+    <div id="myApp" class="min-h-screen flex flex-col">
       <!-- Navigation -->
-      <header>
-        <nav>
-          <button>LOGO</button>
+      <header class="bg-purple-900 text-white shadow-md">
+        <nav
+          class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center"
+        >
+          <button>
+            <i class="fa-solid fa-graduation-cap text-purple-300"></i>
+            <span>AfterBell</span>
+          </button>
 
+          <!-- Search -->
           <div>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search...">
+            <button>
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Links -->
+          <div class="flex items-center gap-4">
             <button>Welcome</button>
             <button>Lessons</button>
             <button>Cart</button>
@@ -89,7 +104,6 @@
           </div>
         </section>
 
-        
         <!-- <section v-else>
 
           <div>

@@ -13,9 +13,9 @@
     />
   </head>
   <body class="bg-purple-50 text-slate-800">
-    <div id="myApp" class="min-h-screen flex flex-col">
+    <div id="myApp" class="h-screen overflow-hidden flex flex-col">
       <!-- Navigation -->
-      <header class="bg-purple-900 text-white shadow-md">
+      <header class="bg-purple-900 text-white shadow-md shrink-0">
         <nav
           class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center"
         >
@@ -47,7 +47,7 @@
               :class="currentView === 'lessons' ? 'text-white font-semibold underline underline-offset-4' : 'text-purple-200 hover:text-white'"
               class="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 disabled:text-purple-400 disabled:cursor-not-allowed px-4 py-2 rounded-lg font-medium transition cursor-pointer"
             >
-            Lessons
+              Lessons
             </button>
             <button>Cart</button>
           </div>
@@ -56,31 +56,88 @@
 
       <!-- Main -->
 
-      <main class="">
+      <main class="flex-1 overflow-y-auto">
         <!-- Welcome Page -->
-        <section v-if="currentView === 'welcome'">
-          <h1>Find After School Class</h1>
-          <p>Lorem Ipsum</p>
-          <button>Browse Lessons</button>
+        <section
+          v-if="currentView === 'welcome'"
+          class="bg-white border-purple-100 rounded-2xl shadow-sm px-6 py-16 md:py-24 text-center max-w-3xl mx-auto my-8"
+        >
+          <div
+            class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-3xl"
+          >
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h1
+            class="text-4xl sm:text-5xl font-extrabold text-purple-950 tracking-tight mb-4"
+          >
+            Find After School Class
+          </h1>
+          <p
+            class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed mb-8"
+          >
+            Discover engaging after-school subjects taught by experienced
+            tutors. Explore available classes, check open spaces, and book your
+            spot in minutes.
+          </p>
+          <button
+            @click="currentView = 'lessons'"
+            class="inline-flex items-center gap-2 bg-purple-700 hover:bg-purple-600 text-white font-semibold px-7 py-3.5 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            Browse Lessons
+          </button>
         </section>
 
         <!-- Lessons Page -->
         <section v-if="currentView === 'lessons'">
           <!-- Controls -->
-          <div>
-            <div>
-              <label for="">Sort by:</label>
-              <select v-model="selected">
+          <div
+            class="bg-white border-purple-100 rounded-xl shadow-xs px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-4"
+          >
+            <div class="flex flex-wrap items-center gap-3">
+              <label
+                for="sortSelect"
+                class="text-sm font-medium text-slate-700 flex items-center gap-2"
+              >
+                <i class="fa-solid fa-sliders text-purple-600 text-xs"></i>
+                <span>Sort by:</span>
+              </label>
+
+              <div class="relative">
+                <select
+                v-model="selected"
+                class="appearance-none bg-purple-50/70 hover:bg-purple-50 border border-purple-200 text-purple-950 text-sm font-medium rounded-lg pl-4 pr-9 py-2 focus:outline-none focus:ring-purple-500 transition cursor-pointer"
+              >
                 <option disabled value="">Order By</option>
                 <option>Name</option>
                 <option>Price</option>
                 <option>Availability</option>
               </select>
-
-              <button v-if="sortOrder" @click="sortOrder = false">
-                Ascending
+                <i
+                  class="fa-solid fa-chevron-down text-purple-600 text-xs absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                ></i>
+              </div>
+              
+             
+              <button
+                v-if="sortOrder"
+                @click="sortOrder = false"
+                type="button"
+                class="inline-flex items-center gap-2 bg-purple-100 hover:bg-purple-200/80 text-purple-900 text-sm font-medium px-4 py-2 rounded-lg transition cursor-pointer"
+              >
+                <i class="fa-solid fa-arrow-up-short-wide text-purple-700"></i>
+                <span>Ascending</span>
               </button>
-              <button v-else @click="sortOrder = true">Descending</button>
+              <button
+                v-else="sortOrder"
+                @click="sortOrder = true"
+                type="button"
+                class="inline-flex items-center gap-2 bg-purple-100 hover:bg-purple-200/80 text-purple-900 text-sm font-medium px-4 py-2 rounded-lg transition cursor-pointer"
+              >
+                <i
+                  class="fa-solid fa-arrow-down-wide-short text-purple-700"
+                ></i>
+                <span>Descending</span>
+              </button>
             </div>
           </div>
 
@@ -150,18 +207,24 @@
           </div>
         </section> -->
       </main>
-
-      <button
-        id="backButton"
-        v-text="swapMessage"
-        @click="showCart"
-        :disabled="!this.cart.length > 0"
-      ></button>
     </div>
 
-    <footer>
-      <div>
-        <p>All rights blah blah</p>
+    <footer
+      class="bg-purple-950 text-purple-300 border-t border-purple-900 text-sm py-3 shrink-0"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-purple-400"></i>
+          <p>&copy; 2026 M00981994</p>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs text-purple-400">
+          <span>After School Lessons</span>
+          <span>&bull;</span>
+          <span>London, UK</span>
+        </div>
       </div>
     </footer>
 

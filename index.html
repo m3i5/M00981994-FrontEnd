@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AfterBell</title>
+    <title>StudyMore</title>
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -21,22 +21,34 @@
         >
           <button>
             <i class="fa-solid fa-graduation-cap text-purple-300"></i>
-            <span>AfterBell</span>
+            <span>StudyMore</span>
           </button>
 
           <!-- Search -->
           <div>
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search...">
+            <input type="text" placeholder="Search..." />
             <button>
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
 
           <!-- Links -->
-          <div class="flex items-center gap-4">
-            <button>Welcome</button>
-            <button>Lessons</button>
+          <div class="flex items-center gap-4 order-2 md:order-3">
+            <button
+              @click="currentView = 'welcome'"
+              :class="currentView === 'welcome' ? 'text-white font-semibold underline underline-offset-4' : 'text-purple-200 hover:text-white'"
+              class="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 disabled:text-purple-400 disabled:cursor-not-allowed px-4 py-2 rounded-lg font-medium transition cursor-pointer"
+            >
+              Welcome
+            </button>
+            <button
+              @click="currentView = 'lessons'"
+              :class="currentView === 'lessons' ? 'text-white font-semibold underline underline-offset-4' : 'text-purple-200 hover:text-white'"
+              class="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 disabled:text-purple-400 disabled:cursor-not-allowed px-4 py-2 rounded-lg font-medium transition cursor-pointer"
+            >
+            Lessons
+            </button>
             <button>Cart</button>
           </div>
         </nav>

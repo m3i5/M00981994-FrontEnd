@@ -187,22 +187,22 @@
                         :class="lesson.quantity > 0 ? 'text-purple-900 font-semibold' : 'text-rose-600 font-semibold'"
                         >{{lesson.quantity}}
                       </strong>
-                      </span>
+                    </span>
                   </li>
                 </ul>
               </div>
 
               <button
-                @click="addToCart(idx)"
+                @click="addToCart(lesson)"
                 :disabled="!canAddToCart(lesson)"
                 type="button"
                 class="w-full inline-flex items-center justify-center gap-2 bg-purple-700 hover:bg-purple-600 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl transition cursor-pointer"
               >
-                <i></i>
-                <span
+                <i
                   class="text-sm"
                   :class="canAddToCart(lesson) ? 'fa-solid fa-cart-plus' : 'fa-solid fa-ban'"
-                ></span>
+                ></i>
+                <span>{{ canAddToCart(lesson) ? "Add to Cart" : "Sold Out" }}</span>
               </button>
             </article>
           </div>

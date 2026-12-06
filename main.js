@@ -73,10 +73,14 @@ const myApp = createApp({
     console.log("Fetch on Created()");
   },
   methods: {
-    addToCart(index) {
-      this.cart.push(this.lessonArray[index].id);
-      this.lessonArray[index].quantity--;
-      console.log(this.canAddToCart);
+    addToCart(lesson) {
+        if (lesson.quantity > 0) {
+            this.cart.push(lesson);
+            lesson.quantity--;
+        }
+    //   this.cart.push(this.lessonArray[index].id);
+    //   this.lessonArray[index].quantity--;
+    //   console.log(this.canAddToCart);
     },
     showCart() {
       this.displayCart = !this.displayCart;

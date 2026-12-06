@@ -49,7 +49,20 @@
             >
               Lessons
             </button>
-            <button>Cart</button>
+            <button
+              @click="currentView = currentView === 'cart' ? 'lessons' : 'cart'"
+              :disabled="cart.length === 0"
+              class="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 disabled:text-purple-400 disabled:cursor-not-allowed px-4 py-2 rounded-lg font-medium transition cursor-pointer"
+            >
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span
+                v-if="cart.length > 0"
+                class="bg-white text-purple-900 text-xs font-bold px-2 py-1 rounded-full"
+                >{{numberOfItems}}</span
+              >
+              <span>{{currentView === 'cart' ? 'Back to Lessons' : ''}}</span>
+
+            </button>
           </div>
         </nav>
       </header>
@@ -202,45 +215,15 @@
                   class="text-sm"
                   :class="canAddToCart(lesson) ? 'fa-solid fa-cart-plus' : 'fa-solid fa-ban'"
                 ></i>
-                <span>{{ canAddToCart(lesson) ? "Add to Cart" : "Sold Out" }}</span>
+                <span
+                  >{{ canAddToCart(lesson) ? "Add to Cart" : "Sold Out" }}</span
+                >
               </button>
             </article>
           </div>
         </section>
 
-        <!-- <section v-else>
-
-          <div>
-            <p>Cart: {{numberOfItems}}</p>
-
-            <ul>
-              <li v-for="lesson of lessonArray">
-                <p v-if="lessonPurchased">{{lesson.subject}}</p>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Complete Order</h2>
-
-            <p>
-              First Name:
-              <input v-model="order.firstName" placeholder="First Name" />
-            </p>
-            <p>
-              Last Name:
-              <input v-model="order.lastName" placeholder="Last Name" />
-            </p>
-            <p>
-              Phone Number:
-              <input v-model="order.phone" placeholder="Phone Number" />
-            </p>
-
-            <button @click="placeOrder" :disabled="!formComplete">
-              Place Order
-            </button>
-          </div>
-        </section> -->
+      
       </main>
     </div>
 

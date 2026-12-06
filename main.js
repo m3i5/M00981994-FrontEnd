@@ -37,21 +37,16 @@ const myApp = createApp({
         });
       } else if (this.selected == "Name") {
         let sortedArray = [...this.lessonArray].sort(function (a, b) {
-          let x = a.toLowerCase;
-          let y = b.toLowerCase;
-          if (x < y) {
-            return -1;
-          }
-          if (x > y) {
-            return 1;
-          }
+          let x = a.subject.toLowerCase();
+          let y = b.subject.toLowerCase();
+
+          if (x < y) return -1;
+          if (x > y) return 1;
           return 0;
         });
 
-        if (s) {
-          return sortedArray;
-        }
-        return sortedArray.reverse();
+        return s ? sortedArray : sortedArray.reverse()
+        
       } else if (this.selected == "Availability") {
         return [...this.lessonArray].sort(function (a, b) {
           if (s) {
@@ -59,6 +54,17 @@ const myApp = createApp({
           }
           return b.quantity - a.quantity;
         });
+      } else if (this.selected == "Location") {
+        let sortedArray = [...this.lessonArray].sort(function (a, b) {
+          let x = a.location.toLowerCase();
+          let y = b.location.toLowerCase();
+
+          if (x < y) return -1;
+          if (x > y) return 1;
+          return 0;
+        });
+
+        return s ? sortedArray : sortedArray.reverse()
       }
     },
   },

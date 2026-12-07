@@ -184,7 +184,7 @@ const myApp = createApp({
       await fetch(url, options);
     },
     async searchLessons() {
-        const response = await fetch (`${LESSON_URL}/search?q=${$encodeURIComponent(this.searchQuery)}`);
+        const response = await fetch (`${LESSON_URL}/search?q=${encodeURIComponent(this.searchQuery)}`);
         const results = await response.json()
 
         //Subtract lessons already in the cart (server doesn't know it)

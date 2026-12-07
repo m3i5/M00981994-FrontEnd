@@ -34,26 +34,27 @@ const myApp = createApp({
     sortedLessons: function () {
       let s = this.sortOrder;
         
+      let lessonsCopy = [...this.lessonArray]
       if(this.selectedTutor) {
         let tempArray = [];
 
-        for (let i = 0; i < this.lessonArray.length; i++) {
-            if(this.lessonArray[i].tutor === this.selectedTutor){
-                tempArray.push(this.lessonArray[i])
+        for (let i = 0; i < lessonsCopy.length; i++) {
+            if(lessonsCopy[i].tutor === this.selectedTutor){
+                tempArray.push(lessonsCopy[i])
             }
         }
 
-        this.lessonArray = tempArray;
+        lessonsCopy = tempArray;
       }
       if (this.selected == "Price") {
-        return [...this.lessonArray].sort(function (a, b) {
+        return lessonsCopy.sort(function (a, b) {
           if (s) {
             return a.price - b.price;
           }
           return b.price - a.price;
         });
       } else if (this.selected == "Name") {
-        let sortedArray = [...this.lessonArray].sort(function (a, b) {
+        let sortedArray = lessonsCopy.sort(function (a, b) {
           let x = a.subject.toLowerCase();
           let y = b.subject.toLowerCase();
 
@@ -64,14 +65,14 @@ const myApp = createApp({
 
         return s ? sortedArray : sortedArray.reverse();
       } else if (this.selected == "Availability") {
-        return [...this.lessonArray].sort(function (a, b) {
+        return lessonsCopy.sort(function (a, b) {
           if (s) {
             return a.quantity - b.quantity;
           }
           return b.quantity - a.quantity;
         });
       } else if (this.selected == "Location") {
-        let sortedArray = [...this.lessonArray].sort(function (a, b) {
+        let sortedArray = lessonsCopy.sort(function (a, b) {
           let x = a.location.toLowerCase();
           let y = b.location.toLowerCase();
 

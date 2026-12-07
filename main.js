@@ -20,6 +20,7 @@ const myApp = createApp({
       selected: "Name",
       orderSubmitted: false,
       searchQuery: "",
+      teachers: [],
     };
   },
   computed: {
@@ -88,8 +89,8 @@ const myApp = createApp({
     },
   },
   created() {
-    this.fetchData();
-    console.log("Fetch on Created()");
+    this.fetchLessons();
+    this.fetchTeachers();
   },
   methods: {
     addToCart(lesson) {
@@ -152,9 +153,14 @@ const myApp = createApp({
         this.orderSubmitted = true;
       }
     },
-    async fetchData() {
+    async fetchLessons() {
       let response = await fetch(`${LESSON_URL}/lessons`);
       this.lessonArray = await response.json();
+    },
+
+    async fetchTeachers() {
+        let response = await fetch(`${LESSON_URL}/teachers`);
+        this.teachers = await response.json();
     },
     imageAddress(product) {
       return LESSON_URL + "/" + product.image;

@@ -100,7 +100,7 @@
         </section>
 
         <!-- Lessons Page -->
-        <section v-if="currentView === 'lessons'">
+        <section v-else-if="currentView === 'lessons'">
           <!-- Controls -->
           <div
             class="bg-white border-purple-100 rounded-xl shadow-xs px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-4"
@@ -167,7 +167,7 @@
                 />
                 <span
                   class="absolute top-3 right-3 bg-purple-950/85 backdrop-blur-xs text-white text-sm font-bold px-3 py-1 rounded-full shadow-xs"
-                  >£{{lesson.price}}</span
+                  >£{{lesson.price.toFixed(2)}}</span
                 >
               </div>
 
@@ -222,182 +222,204 @@
           </div>
         </section>
 
-        <section
-          v-if="currentView === 'cart'"
-          class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-        >
-          <!--Cart summary-->
+        <section v-else>
           <div
-            class="lg:col-span-7 bg-white border border-purple-100 rounded-2xl shadow-xs p-6"
+            v-if="orderSubmitted"
+            class="max-w-lg mx-auto bg-white border border-purple-100 rounded-2xl shadow-xs p-10 text-center my-10"
           >
             <div
-              class="flex items-center justify-between border-b border-purple-100 pb-4 mb-4"
+              class="w-16 h-16 mx-auto mb-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl"
             >
-              <h2
-                class="text-xl font-bold text-purple-950 flex items-center gap-1.5"
-              >
-                <i class="fa-solid fa-cart-shopping text-purple-600"></i>
-                <span>Your Cart</span>
-              </h2>
-              <span>
-                {{numberOfItems}} {{numberOfItems === 1 ? 'item' : 'items'}}
-              </span>
+              <i class="fa-solid fa-circle-check"></i>
             </div>
-
-            <!--Empty cart-->
-            <div
-              v-if="cart.length === 0"
-              class="text-center py-10 text-slate-500"
+            <h2 class="text-2xl font-extrabold text-purple-950 mb-3">
+              Order Confirmed!
+            </h2>
+            <p class="text-slate-600 text-sm mb-5">
+              Thank you for your order. Your after school lesson have been
+              booked.
+            </p>
+            <button
+              @click="orderSubmitted = false; currentView = 'lessons'"
+              type="button"
+              class="inline-flex items-center gap-2 bg-purple-700 hover:bg-purple-600 text-white font-semibold px-7 py-4 rounded-xl transition cursor-pointer"
             >
-              <p class="mb-5">Your cart is empty</p>
-              <button
-                @click="currentView = 'lessons'"
-                type="button"
-                class="bg-purple-700 hover:bg-purple-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
-              >
-                Back to Lessons
-              </button>
-            </div>
-
-            <!--Cart content-->
-            <ul v-else class="divide-y divide-purple-100">
-              <li
-                v-for="(item, idx) in cart"
-                :key="idx"
-                class="py-4 flex items-center justify-between gap-4"
-              >
-                <div class="flex items-center gap-4 min-w-0">
-                  <img
-                    :src="imageAddress(item)"
-                    :alt="item.altText"
-                    class="w-14 h-14 rounded-xl object-cover bg-purple-100 shrink-0"
-                  />
-                  <div class="truncate">
-                    <h3 class="font-bold text-purple-950 truncate">
-                      {{item.subject}}
-                    </h3>
-                    <p class="text-xs text-slate-500 mt-1">
-                      {{item.tutor}} &bull; {{item.location}}
-                    </p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 shrink-0">
-                  <span class="font-bold text-purple-800">£{{item.price}}</span>
-                  <button
-                    @click="removeFromCart(idx)"
-                    type="button"
-                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200 px-3 py-2 rounded-lg transition cursor-pointer"
-                  >
-                    <i class="fa-solid fa-trash-can"></i>
-                  </button>
-                </div>
-              </li>
-            </ul>
-
-            <div
-              v-if="cart.length >0"
-              class="border-t border-purple-100 pt-3 mt-3 flex items-center justify-between"
-            >
-              <span class="text-base font-medium text-slate-600">Total</span>
-              <span class="text-2xl font-extrabold text-purple-950"
-                >£{{cartTotal}}</span
-              >
-            </div>
+              <i class="fa-solid fa-arrow-left text-sm"></i>
+              <span>Back to Lessons</span>
+            </button>
           </div>
 
-          <!--Checkout form-->
           <div
-            class="lg:col-span-5 bg-white border border-purple-100 rounded-2xl shadow-xs p-6"
+            v-else
+            class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
-            <h2
-              class="text-xl font-bold text-purple-950 border-b border-purple-100 pb-4 mb-4"
+            <!--Cart summary-->
+            <div
+              class="lg:col-span-7 bg-white border border-purple-100 rounded-2xl shadow-xs p-6"
             >
-              Complete Order
-            </h2>
-            <div class="space-y-4">
-              <div>
-                <label
-                  for="firstName"
-                  class="block text-sm font-medium text-slate-700 mb-1"
-                  >First Name</label
+              <div
+                class="flex items-center justify-between border-b border-purple-100 pb-4 mb-4"
+              >
+                <h2
+                  class="text-xl font-bold text-purple-950 flex items-center gap-1.5"
                 >
-                <input
-                  type="text"
-                  v-model="order.firstName"
-                  placeholder="e.g John"
-                  class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                />
-              </div>
-              <div>
-                <label
-                  for="lastName"
-                  class="block text-sm font-medium text-slate-700 mb-1"
-                  >Last Name</label
-                >
-                <input
-                  type="text"
-                  v-model="order.lastName"
-                  placeholder="e.g Doe"
-                  class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                />
-              </div>
-              <div>
-                <label
-                  for="email"
-                  class="block text-sm font-medium text-slate-700 mb-1"
-                  >E-Mail (optional)</label
-                >
-                <input
-                  type="email"
-                  v-model="order.email"
-                  placeholder="e.g JohnDoe@gmail.com"
-                  class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                />
-              </div>
-              <div>
-                <label
-                  for="phoneNumber"
-                  class="block text-sm font-medium text-slate-700 mb-1"
-                  >Phone Number</label
-                >
-                <input
-                  type="tel"
-                  v-model="order.phoneNumber"
-                  placeholder="e.g 07412345678"
-                  class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
-                />
+                  <i class="fa-solid fa-cart-shopping text-purple-600"></i>
+                  <span>Your Cart</span>
+                </h2>
+                <span>
+                  {{numberOfItems}} {{numberOfItems === 1 ? 'item' : 'items'}}
+                </span>
               </div>
 
-              <button
-                @click="placeOrder"
-                :disabled="!formValidation"
-                type="button"
-                class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-purple-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold py-2 rounded-xl shadow-xs transition cursor-pointer"
+              <!--Empty cart-->
+              <div
+                v-if="cart.length === 0"
+                class="text-center py-10 text-slate-500"
               >
-                <i class="fa-solid fa-check"></i>
-                <span>Place Order</span>
-              </button>
+                <p class="mb-5">Your cart is empty</p>
+                <button
+                  @click="currentView = 'lessons'"
+                  type="button"
+                  class="bg-purple-700 hover:bg-purple-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
+                >
+                  Back to Lessons
+                </button>
+              </div>
+
+              <!--Cart content-->
+              <ul v-else class="divide-y divide-purple-100">
+                <li
+                  v-for="(item, idx) in cart"
+                  :key="idx"
+                  class="py-4 flex items-center justify-between gap-4"
+                >
+                  <div class="flex items-center gap-4 min-w-0">
+                    <img
+                      :src="imageAddress(item)"
+                      :alt="item.altText"
+                      class="w-14 h-14 rounded-xl object-cover bg-purple-100 shrink-0"
+                    />
+                    <div class="truncate">
+                      <h3 class="font-bold text-purple-950 truncate">
+                        {{item.subject}}
+                      </h3>
+                      <p class="text-xs text-slate-500 mt-1">
+                        {{item.tutor}} &bull; {{item.location}}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="font-bold text-purple-800"
+                      >£{{item.price.toFixed(2)}}</span
+                    >
+                    <button
+                      @click="removeFromCart(idx)"
+                      type="button"
+                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200 px-3 py-2 rounded-lg transition cursor-pointer"
+                    >
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                </li>
+              </ul>
+
+              <div
+                v-if="cart.length > 0"
+                class="border-t border-purple-100 pt-3 mt-3 flex items-center justify-between"
+              >
+                <span class="text-base font-medium text-slate-600">Total</span>
+                <span class="text-2xl font-extrabold text-purple-950"
+                  >£{{cartTotal.toFixed(2)}}</span
+                >
+              </div>
+            </div>
+
+            <!--Checkout form-->
+            <div
+              v-if="cart.length > 0"
+              class="lg:col-span-5 bg-white border border-purple-100 rounded-2xl shadow-xs p-6"
+            >
+              <h2
+                class="text-xl font-bold text-purple-950 border-b border-purple-100 pb-4 mb-4"
+              >
+                Complete Order
+              </h2>
+              <div class="space-y-4">
+                <div>
+                  <label
+                    for="firstName"
+                    class="block text-sm font-medium text-slate-700 mb-1"
+                    >First Name</label
+                  >
+                  <input
+                    type="text"
+                    v-model="order.firstName"
+                    placeholder="e.g John"
+                    class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="lastName"
+                    class="block text-sm font-medium text-slate-700 mb-1"
+                    >Last Name</label
+                  >
+                  <input
+                    type="text"
+                    v-model="order.lastName"
+                    placeholder="e.g Doe"
+                    class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="email"
+                    class="block text-sm font-medium text-slate-700 mb-1"
+                    >E-Mail (optional)</label
+                  >
+                  <input
+                    type="email"
+                    v-model="order.email"
+                    placeholder="e.g JohnDoe@gmail.com"
+                    class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="phoneNumber"
+                    class="block text-sm font-medium text-slate-700 mb-1"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    v-model="order.phoneNumber"
+                    placeholder="e.g 07412345678"
+                    class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                  />
+                </div>
+
+                <button
+                  @click="placeOrder"
+                  :disabled="!formValidation"
+                  type="button"
+                  class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-purple-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold py-2 rounded-xl shadow-xs transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-check"></i>
+                  <span>Place Order</span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       <footer
-        class="bg-purple-950 text-purple-300 border-t border-purple-900 text-sm py-3 shrink-0"
+        class="bg-purple-950 text-purple-300 border-t border-purple-900 text-sm px-6 py-3 shrink-0"
       >
-        <div
-          class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2"
-        >
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-graduation-cap text-purple-400"></i>
-            <p>&copy; 2026 M00981994</p>
-          </div>
-
-          <div class="flex items-center gap-4 text-xs text-purple-400">
-            <span>After School Lessons</span>
-            <span>&bull;</span>
-            <span>London, UK</span>
-          </div>
+        <div class="flex items-center gap-4 text-xs text-purple-400">
+          <p>&copy; 2026 M00981994</p>
+          <span>&bull;</span>
+          <span>London, UK</span>
         </div>
       </footer>
     </div>

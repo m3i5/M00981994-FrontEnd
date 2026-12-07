@@ -6,6 +6,7 @@ const myApp = createApp({
       currentView: 'welcome',
       lessonArray: [],
       cart: [],
+      total: 0,
       displayCart: false,
       swapMessage: "Checkout",
       order: {
@@ -67,6 +68,9 @@ const myApp = createApp({
         return s ? sortedArray : sortedArray.reverse()
       }
     },
+    cartTotal: function() {
+        return this.cart.reduce((total,item) => {return total + Number(item.price)}, 0)
+    }
   },
   created() {
     this.fetchData();
@@ -124,6 +128,13 @@ const myApp = createApp({
     imageAddress(product) {
       return LESSON_URL + "/" + product.image;
     },
+    //Remove a lesson from cart
+    removeFromCart(index) {
+        let lesson = this.cart[index];
+        lesson.quantity++;
+        this.cart.splice(index,1);
+    },
+
     async updateLesson(lesson) {
       let updateBody = {
         quantity: 30,

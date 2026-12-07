@@ -27,7 +27,12 @@
           <!-- Search -->
           <div>
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search..." />
+            <input
+              type="text"
+              placeholder="Search..."
+              v-model="searchQuery"
+              @input="searchLessons"
+            />
             <button>
               <i class="fa-solid fa-xmark"></i>
             </button>

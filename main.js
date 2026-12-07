@@ -19,6 +19,7 @@ const myApp = createApp({
       sortOrder: true,
       selected: "Name",
       orderSubmitted: false,
+      searchQuery: "",
     };
   },
   computed: {
@@ -182,7 +183,25 @@ const myApp = createApp({
       };
       await fetch(url, options);
     },
+    async searchLessons() {
+        const response = await fetch (`${LESSON_URL}/search?q=${$encodeURIComponent(this.searchQuery)}`);
+        const results = await response.json()
+
+        //Subtract lessons already in the cart (server doesn't know it)
+        for (let i = 0; i < results.length; i++) {
+            let inCart = 0;
+            for (let j = 0; j < this.cart.length; j++){
+                if (this.cart[j].id === results[i].id) {
+                    inCart++;
+                }
+            }
+            results[i].quantity -= inCart;
+        }
+
+        this.lessonArray = results;
+    }
   },
+
 });
 
 myApp.mount("#myApp");

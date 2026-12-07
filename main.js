@@ -1,14 +1,13 @@
-const LESSON_URL = "https://m00981994-server.onrender.com";
 const { createApp } = Vue;
+const LESSON_URL = "https://m00981994-server.onrender.com";
 const myApp = createApp({
   data() {
     return {
       currentView: "welcome",
-      lessonArray: [],
+      lessonsArray: [],
       cart: [],
       total: 0,
       displayCart: false,
-      swapMessage: "Checkout",
       order: {
         cartContent: [],
         firstName: "",
@@ -28,13 +27,10 @@ const myApp = createApp({
     numberOfItems: function () {
       return this.cart.length;
     },
-    formComplete: function () {
-      return this.order.firstName && this.order.lastName && this.order.phone;
-    },
     sortedLessons: function () {
       let s = this.sortOrder;
         
-      let lessonsCopy = [...this.lessonArray]
+      let lessonsCopy = [...this.lessonsArray]
       if(this.selectedTutor) {
         let tempArray = [];
 
@@ -115,13 +111,13 @@ const myApp = createApp({
     },
     showCart() {
       this.displayCart = !this.displayCart;
-      this.swapMessage == "Checkout"
-        ? (this.swapMessage = "Go back")
-        : (this.swapMessage = "Checkout");
     },
     canAddToCart(lesson) {
       return lesson.quantity > 0 ? true : false;
     },
+    //Method that removes duplicates before sending the order POST
+    //If lesson already in a cart it just appends quantity
+    //else it adds entire lesson object to final object
     async placeOrder() {
       let groupedLessons = {};
 
@@ -154,6 +150,7 @@ const myApp = createApp({
 
       if (response.ok) {
 
+        //Upon success update quantity of each lesson, so it's displayed accordingly on the page
         for (let item of this.order.cartContent){
             await this.updateRecord(item);
         }
@@ -169,7 +166,7 @@ const myApp = createApp({
     },
     async fetchLessons() {
       let response = await fetch(`${LESSON_URL}/lessons`);
-      this.lessonArray = await response.json();
+      this.lessonsArray = await response.json();
     },
 
     async fetchTutors() {
@@ -179,15 +176,16 @@ const myApp = createApp({
     imageAddress(product) {
       return LESSON_URL + "/" + product.image;
     },
-    //Remove a lesson from cart
     removeFromCart(index) {
       let lesson = this.cart[index];
       lesson.quantity++;
       this.cart.splice(index, 1);
     },
 
+    //Called for each lesson ordered
+    //It updates database with quantities, that otherwise would be available locally
     async updateRecord(record) {
-      let lesson = this.lessonArray.find( (l) => l.id === record.id)
+      let lesson = this.lessonsArray.find( (l) => l.id === record.id)
 
       let updateBody = {
         quantity: lesson.quantity
@@ -203,11 +201,12 @@ const myApp = createApp({
       };
       await fetch(url, options);
     },
+
     async searchLessons() {
         const response = await fetch (`${LESSON_URL}/search?q=${encodeURIComponent(this.searchQuery)}`);
         const results = await response.json()
 
-        //Subtract lessons already in the cart (server doesn't know it)
+        //Subtract lessons already in the local cart
         for (let i = 0; i < results.length; i++) {
             let inCart = 0;
             for (let j = 0; j < this.cart.length; j++){
@@ -218,7 +217,7 @@ const myApp = createApp({
             results[i].quantity -= inCart;
         }
 
-        this.lessonArray = results;
+        this.lessonsArray = results;
     }
   },
 

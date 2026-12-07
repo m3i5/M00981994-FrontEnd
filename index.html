@@ -38,6 +38,12 @@
             </button>
           </div>
 
+          <select v-model="selectedTeachers">
+            <option value="">All Teachers</option>
+            <option v-for="teacher in teachers" :key="teacher" :value="teacher">
+              {{teacher}}
+            </option>
+          </select>
           <!-- Links -->
           <div class="flex items-center gap-4 order-2 md:order-3">
             <button

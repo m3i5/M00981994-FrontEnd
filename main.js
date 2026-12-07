@@ -107,7 +107,26 @@ const myApp = createApp({
       return lesson.quantity > 0 ? true : false;
     },
     async placeOrder() {
-      this.order.cartContent = this.cart;
+        let groupedLessons = {};
+
+      this.cart.forEach((item) => {
+        let lessonID = item.id
+
+        if(groupedLessons[lessonID]) {
+            groupedLessons[lessonID].quantity++;
+        }else {
+            groupedLessons[lessonID] = {
+                id: lessonID,
+                quantity: 1,
+                subject: item.subject,
+                tutor: item.tutor,
+                price: item.price,
+                location: item.location
+            };
+        }
+      });
+
+      this.order.cartContent = Object.values(groupedLessons)
 
       const response = await fetch(`${LESSON_URL}/orders`, {
         method: "POST",

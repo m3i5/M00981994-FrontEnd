@@ -37,9 +37,8 @@
         <nav
           class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center"
         >
-          <button>
-            <i class="fa-solid fa-graduation-cap text-purple-300"></i>
-            <span>StudyMore</span>
+          <button @click="currentView='welcome'" class="cursor-pointer">
+            <i class="fa-solid fa-graduation-cap text-purple-300 text-4xl"></i>
           </button>
 
           <!-- Search -->
@@ -51,9 +50,6 @@
               v-model="searchQuery"
               @input="searchLessons"
             />
-            <button>
-              <i class="fa-solid fa-xmark"></i>
-            </button>
           </div>
 
           <select v-model="selectedTutor">
@@ -89,7 +85,7 @@
                 class="bg-white text-purple-900 text-xs font-bold px-2 py-1 rounded-full"
                 >{{numberOfItems}}</span
               >
-              <span>{{currentView === 'cart' ? 'Back to Lessons' : ''}}</span>
+              <span>{{currentView === 'cart' ? 'Go Back' : ''}}</span>
             </button>
           </div>
         </nav>
@@ -183,7 +179,7 @@
           </div>
 
           <!-- Lessons Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mx-6 my-4">
             <article
               v-for="(lesson, idx) of sortedLessons"
               class="bg-white border border-purple-100 rounded-2xl shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duartion-200 overflow-hidden flex flex-col"

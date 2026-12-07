@@ -107,26 +107,26 @@ const myApp = createApp({
       return lesson.quantity > 0 ? true : false;
     },
     async placeOrder() {
-        let groupedLessons = {};
+      let groupedLessons = {};
 
       this.cart.forEach((item) => {
-        let lessonID = item.id
+        let lessonID = item.id;
 
-        if(groupedLessons[lessonID]) {
-            groupedLessons[lessonID].quantity++;
-        }else {
-            groupedLessons[lessonID] = {
-                id: lessonID,
-                quantity: 1,
-                subject: item.subject,
-                tutor: item.tutor,
-                price: item.price,
-                location: item.location
-            };
+        if (groupedLessons[lessonID]) {
+          groupedLessons[lessonID].quantity++;
+        } else {
+          groupedLessons[lessonID] = {
+            id: lessonID,
+            quantity: 1,
+            subject: item.subject,
+            tutor: item.tutor,
+            price: item.price,
+            location: item.location,
+          };
         }
       });
 
-      this.order.cartContent = Object.values(groupedLessons)
+      this.order.cartContent = Object.values(groupedLessons);
 
       const response = await fetch(`${LESSON_URL}/orders`, {
         method: "POST",
@@ -137,6 +137,11 @@ const myApp = createApp({
       });
 
       if (response.ok) {
+
+        for (let item of this.order.cartContent){
+            await this.updateRecord(item);
+        }
+
         this.cart = [];
         this.order.firstName = "";
         this.order.lastName = "";
@@ -160,10 +165,13 @@ const myApp = createApp({
       this.cart.splice(index, 1);
     },
 
-    async updateLesson(lesson) {
+    async updateRecord(record) {
+      let lesson = this.lessonArray.find( (l) => l.id === record.id)
+
       let updateBody = {
-        quantity: 30,
+        quantity: lesson.quantity
       };
+
       const url = `${LESSON_URL}/lessons/` + lesson._id;
       const options = {
         method: "PUT",
@@ -172,7 +180,7 @@ const myApp = createApp({
         },
         body: JSON.stringify(updateBody),
       };
-      let response = await fetch(url, options);
+      await fetch(url, options);
     },
   },
 });

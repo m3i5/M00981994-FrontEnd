@@ -38,7 +38,7 @@
             </button>
           </div>
 
-          <select>
+          <select v-model="selectedTutor">
             <option value="">All Tutors</option>
             <option v-for="tutor in tutors" :key="tutor" :value="tutor">
               {{tutor}}

@@ -159,7 +159,7 @@ const myApp = createApp({
         this.order.firstName = "";
         this.order.lastName = "";
         this.order.email = "";
-        this.order.phone = "";
+        this.order.phoneNumber = "";
         this.order.cartContent = [];
         this.orderSubmitted = true;
       }

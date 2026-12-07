@@ -20,7 +20,8 @@ const myApp = createApp({
       selected: "Name",
       orderSubmitted: false,
       searchQuery: "",
-      teachers: [],
+      tutors: [],
+      selectedTutor: "",
     };
   },
   computed: {
@@ -32,7 +33,18 @@ const myApp = createApp({
     },
     sortedLessons: function () {
       let s = this.sortOrder;
+        
+      if(this.selectedTutor) {
+        let tempArray = [];
 
+        for (let i = 0; i < this.lessonArray.length; i++) {
+            if(this.lessonArray[i].tutor === this.selectedTutor){
+                tempArray.push(this.lessonArray[i])
+            }
+        }
+
+        this.lessonArray = tempArray;
+      }
       if (this.selected == "Price") {
         return [...this.lessonArray].sort(function (a, b) {
           if (s) {
@@ -90,7 +102,7 @@ const myApp = createApp({
   },
   created() {
     this.fetchLessons();
-    this.fetchTeachers();
+    this.fetchTutors();
   },
   methods: {
     addToCart(lesson) {
@@ -158,9 +170,9 @@ const myApp = createApp({
       this.lessonArray = await response.json();
     },
 
-    async fetchTeachers() {
-        let response = await fetch(`${LESSON_URL}/teachers`);
-        this.teachers = await response.json();
+    async fetchTutors() {
+        let response = await fetch(`${LESSON_URL}/tutors`);
+        this.tutors = await response.json();
     },
     imageAddress(product) {
       return LESSON_URL + "/" + product.image;

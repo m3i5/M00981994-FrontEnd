@@ -3,7 +3,7 @@ const { createApp } = Vue;
 const myApp = createApp({
   data() {
     return {
-      currentView: 'welcome',
+      currentView: "welcome",
       lessonArray: [],
       cart: [],
       total: 0,
@@ -14,7 +14,7 @@ const myApp = createApp({
         firstName: "",
         lastName: "",
         phoneNumber: "",
-        email: ""
+        email: "",
       },
       sortOrder: true,
       selected: "Name",
@@ -48,8 +48,7 @@ const myApp = createApp({
           return 0;
         });
 
-        return s ? sortedArray : sortedArray.reverse()
-        
+        return s ? sortedArray : sortedArray.reverse();
       } else if (this.selected == "Availability") {
         return [...this.lessonArray].sort(function (a, b) {
           if (s) {
@@ -67,23 +66,25 @@ const myApp = createApp({
           return 0;
         });
 
-        return s ? sortedArray : sortedArray.reverse()
+        return s ? sortedArray : sortedArray.reverse();
       }
     },
-    cartTotal: function() {
-        return this.cart.reduce((total,item) => {return total + Number(item.price)}, 0)
+    cartTotal: function () {
+      return this.cart.reduce((total, item) => {
+        return total + Number(item.price);
+      }, 0);
     },
-    formValidation: function() {
-        let lettersRegex = /^[A-Za-z\s]+$/;
-        let numbersRegex = /^[0-9]+$/;
+    formValidation: function () {
+      let lettersRegex = /^[A-Za-z\s]+$/;
+      let numbersRegex = /^[0-9]+$/;
 
-        return (
-            this.cart.length > 0 &&
-            lettersRegex.test(this.order.firstName.trim()) &&
-            lettersRegex.test(this.order.lastName.trim()) &&
-            numbersRegex.test(this.order.phoneNumber.trim())
-        )
-    }
+      return (
+        this.cart.length > 0 &&
+        lettersRegex.test(this.order.firstName.trim()) &&
+        lettersRegex.test(this.order.lastName.trim()) &&
+        numbersRegex.test(this.order.phoneNumber.trim())
+      );
+    },
   },
   created() {
     this.fetchData();
@@ -91,10 +92,10 @@ const myApp = createApp({
   },
   methods: {
     addToCart(lesson) {
-        if (lesson.quantity > 0) {
-            this.cart.push(lesson);
-            lesson.quantity--;
-        }
+      if (lesson.quantity > 0) {
+        this.cart.push(lesson);
+        lesson.quantity--;
+      }
     },
     showCart() {
       this.displayCart = !this.displayCart;
@@ -108,30 +109,26 @@ const myApp = createApp({
     async placeOrder() {
       this.order.cartContent = this.cart;
 
-      const response = await fetch(
-        "https://m00981994-server.onrender.com/orders",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(this.order),
+      const response = await fetch(`${LESSON_URL}/orders`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify(this.order),
+      });
 
       if (response.ok) {
         this.cart = [];
         this.order.firstName = "";
         this.order.lastName = "";
-        this.order.email = ""
+        this.order.email = "";
         this.order.phone = "";
         this.order.cartContent = [];
-        this.orderSubmitted = true
+        this.orderSubmitted = true;
       }
     },
     async fetchData() {
-      const url = "https://m00981994-server.onrender.com/lessons";
-      let response = await fetch(url);
+      let response = await fetch(`${LESSON_URL}/lessons`);
       this.lessonArray = await response.json();
     },
     imageAddress(product) {
@@ -139,17 +136,16 @@ const myApp = createApp({
     },
     //Remove a lesson from cart
     removeFromCart(index) {
-        let lesson = this.cart[index];
-        lesson.quantity++;
-        this.cart.splice(index,1);
+      let lesson = this.cart[index];
+      lesson.quantity++;
+      this.cart.splice(index, 1);
     },
 
     async updateLesson(lesson) {
       let updateBody = {
         quantity: 30,
       };
-      const url = "https://m00981994-server.onrender.com/lessons/" + lesson._id;
-      console.log(url);
+      const url = `${LESSON_URL}/lessons/` + lesson._id;
       const options = {
         method: "PUT",
         headers: {

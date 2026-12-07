@@ -345,7 +345,7 @@
                 <label
                   for="email"
                   class="block text-sm font-medium text-slate-700 mb-1"
-                  >E-Mail</label
+                  >E-Mail (optional)</label
                 >
                 <input
                   type="email"
@@ -361,7 +361,7 @@
                   >Phone Number</label
                 >
                 <input
-                  type="text"
+                  type="tel"
                   v-model="order.phoneNumber"
                   placeholder="e.g 07412345678"
                   class="w-full border border-purple-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
@@ -370,7 +370,7 @@
 
               <button
                 @click="placeOrder"
-                :disabled="!formComplete"
+                :disabled="!formValidation"
                 type="button"
                 class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-purple-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold py-2 rounded-xl shadow-xs transition cursor-pointer"
               >

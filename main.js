@@ -13,10 +13,12 @@ const myApp = createApp({
         cartContent: [],
         firstName: "",
         lastName: "",
-        phone: "",
+        phoneNumber: "",
+        email: ""
       },
       sortOrder: true,
       selected: "Name",
+      orderSubmitted: false,
     };
   },
   computed: {
@@ -70,6 +72,17 @@ const myApp = createApp({
     },
     cartTotal: function() {
         return this.cart.reduce((total,item) => {return total + Number(item.price)}, 0)
+    },
+    formValidation: function() {
+        let lettersRegex = /^[A-Za-z\s]+$/;
+        let numbersRegex = /^[0-9]+$/;
+
+        return (
+            this.cart.length > 0 &&
+            lettersRegex.test(this.order.firstName.trim()) &&
+            lettersRegex.test(this.order.lastName.trim()) &&
+            numbersRegex.test(this.order.phoneNumber.trim())
+        )
     }
   },
   created() {
@@ -82,9 +95,6 @@ const myApp = createApp({
             this.cart.push(lesson);
             lesson.quantity--;
         }
-    //   this.cart.push(this.lessonArray[index].id);
-    //   this.lessonArray[index].quantity--;
-    //   console.log(this.canAddToCart);
     },
     showCart() {
       this.displayCart = !this.displayCart;
@@ -110,14 +120,13 @@ const myApp = createApp({
       );
 
       if (response.ok) {
-        alert("Order has been placed!");
         this.cart = [];
         this.order.firstName = "";
         this.order.lastName = "";
+        this.order.email = ""
         this.order.phone = "";
         this.order.cartContent = [];
-        this.displayCart = false;
-        this.swapMessage = "Checkout";
+        this.orderSubmitted = true
       }
     },
     async fetchData() {

@@ -83,6 +83,7 @@ const myApp = createApp({
 
         return s ? sortedArray : sortedArray.reverse();
       }
+      return lessonsCopy;
     },
     cartTotal: function () {
       return this.cart.reduce((total, item) => {
